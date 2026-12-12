@@ -5,13 +5,14 @@ description: About
 permalink: /about/
 ---
 <link rel="stylesheet" href="{{ '/assets/css/generalPageUse.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/index.css' | relative_url }}">
+
 <header class="header">
   <h1>About <i>Basic Tools</i></h1>
   <p class="label">Current version: 1.3.37</p>
   <p class="body"><i>Basic Tools</i> currently has <i>x</i> tools, where <i>x</i> is the middle value (minor version #) in the version number, e.g., version 0.x.00.</p>
 </header>
 
-<div class="divider"></div>
 
 <section class="section">
   <p class="label">
@@ -25,7 +26,6 @@ permalink: /about/
   </p>
 </section>
 
-<div class="divider"></div>
 
 <section class="section">
   <p class="label">Built with</p>
@@ -62,5 +62,28 @@ permalink: /about/
   </p>
 </section>
 
+<section class="section">
+  <p class="label">Version History</p>
+  <details class="details">
+    <summary>See full version history</summary>
+    <p class="body">
+      v1.3.38: updated File Finder and PDF Merger to give them short cut buttons to select "Desktop," "Download," and "Document" directories.
+    </p>
+    <p class="body">
+      (started recording version history starting from v1.3.38)
+    </p>
 
+  </details>
 </section>
+
+<script>
+  // to power the dropdown menus
+  document.querySelectorAll('.details').forEach(el => {
+    el.addEventListener('toggle', () => {
+      const body = el.querySelector('.details-body');
+      if (el.open) {
+        body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+      }
+    });
+  });
+</script>
